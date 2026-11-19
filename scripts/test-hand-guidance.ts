@@ -55,7 +55,7 @@ const midHint = resolveHandGuidance({
   pileTop: null,
   pileCount: 0,
 });
-assert.strictEqual(midHint, "YOUR TURN — lead any rank");
+assert.strictEqual(midHint, "Start with any card");
 
 const openingHint = resolveHandGuidance({
   isHumanTurn: true,
@@ -67,7 +67,7 @@ const openingHint = resolveHandGuidance({
   pileTop: null,
   pileCount: 0,
 });
-assert.strictEqual(openingHint, "YOUR TURN — lead 3♣");
+assert.strictEqual(openingHint, "Play the 3♣ to start");
 
 const bogusOpeningWithoutCard = resolveHandGuidance({
   isHumanTurn: true,
@@ -81,7 +81,7 @@ const bogusOpeningWithoutCard = resolveHandGuidance({
 });
 assert.strictEqual(
   bogusOpeningWithoutCard,
-  "YOUR TURN — lead any rank",
+  "Start with any card",
   "never fall back to 'opening 3' without a held card",
 );
 
@@ -96,7 +96,7 @@ const runHint = resolveHandGuidance({
   pileTop: { suit: "hearts", value: 8 },
   pileCount: 1,
 });
-assert.strictEqual(runHint, "YOUR TURN — play 7 or 9");
+assert.strictEqual(runHint, "Extend the run with 7 or 9");
 
 const runHintWithSelection = resolveHandGuidance({
   isHumanTurn: true,
@@ -111,7 +111,7 @@ const runHintWithSelection = resolveHandGuidance({
 });
 assert.strictEqual(
   runHintWithSelection,
-  "YOUR TURN — play 7 or 9",
+  "Extend the run with 7 or 9",
   "sticky run tip stays adjacent ranks even with a selection",
 );
 
@@ -126,7 +126,7 @@ const runEdgeHint = resolveHandGuidance({
   pileTop: { suit: "clubs", value: 3 },
   pileCount: 1,
 });
-assert.strictEqual(runEdgeHint, "YOUR TURN — play 4");
+assert.strictEqual(runEdgeHint, "Extend the run with 4");
 
 const waitingHint = resolveHandGuidance({
   isHumanTurn: false,
@@ -138,6 +138,6 @@ const waitingHint = resolveHandGuidance({
   pileTop: null,
   pileCount: 0,
 });
-assert.strictEqual(waitingHint, "Waiting — browse your hand");
+assert.strictEqual(waitingHint, "Waiting for your turn");
 
 console.log("test-hand-guidance: ok");

@@ -350,6 +350,7 @@ export default function CreateGame({
   const [localId, setLocalId] = useState<string | null>(null);
   const [hostId, setHostId] = useState<string | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<string>("disconnected");
+  const [connectionError, setConnectionError] = useState<string | null>(null);
   const [actualRoomId, setActualRoomId] = useState<string | null>(null);
   const [showPlayerModal, setShowPlayerModal] = useState(false);
   const [selectedLobbyIndex, setSelectedLobbyIndex] = useState<number | null>(null);
@@ -641,6 +642,7 @@ export default function CreateGame({
       setNames(active.map((p) => p.name));
       setHostId(host ?? null);
       setConnectionStatus("connected");
+      setConnectionError(null);
       if (
         typeof serverRoomName === "string" &&
         serverRoomName &&
@@ -676,6 +678,7 @@ export default function CreateGame({
             localIdRef.current = ev.state.id;
             playerIdRef.current = ev.state.id;
             setConnectionStatus("connected");
+            setConnectionError(null);
           }
         } else {
           const myProfileId = playerIdRef.current;
@@ -692,6 +695,25 @@ export default function CreateGame({
           ) {
             (net as MockAdapter).toggleReady(actualRoomId, ev.state.id, true);
           }
+        }
+      }
+      if (ev.type === "state" && ev.state?.type === "error") {
+        const message =
+          typeof ev.state.message === "string" && ev.state.message.trim()
+            ? ev.state.message
+            : "Unable to join the lobby.";
+        if (onlineLobby && lobbyMembersRef.current.length === 0) {
+          if (
+            message === "Reconnect failed. Rejoin from the same device session." &&
+            adapter &&
+            isSocketAdapter(adapter)
+          ) {
+            adapter.clearRoomSession();
+          }
+          setConnectionError(message);
+          setConnectionStatus("error");
+        } else {
+          showLobbyNotice(message);
         }
       }
       if (ev.type === "state" && ev.state?.type === "playerRemoved") {
@@ -947,7 +969,7 @@ export default function CreateGame({
     }
     if (!isHost && !lobbyFullEnough) {
       if (seatCount === 0 && connectionStatus !== "connected") {
-        return "Joining lobby…";
+        return connectionError ? "Unable to join lobby" : "Joining lobby…";
       }
       return playersNeeded === 1
         ? "Waiting for 1 more player"
@@ -980,9 +1002,11 @@ export default function CreateGame({
         topInset={insets.top}
       />
 
-      {lobbyNotice ? (
+      {connectionError || lobbyNotice ? (
         <View style={[local.lobbyNoticeBanner, { top: topBarHeight + 6 }]}>
-          <Text style={local.lobbyNoticeText}>{lobbyNotice}</Text>
+          <Text style={local.lobbyNoticeText}>
+            {connectionError || lobbyNotice}
+          </Text>
         </View>
       ) : null}
 

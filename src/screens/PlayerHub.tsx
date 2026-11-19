@@ -987,15 +987,11 @@ export default function PlayerHub({
               <View style={styles.playActionColumn}>
                 <View style={styles.playButtonShell}>
                   <AppButton
-                    label="Play"
+                    label="Quick Play"
                     icon="robot"
                     variant="primary"
                     onPress={() => run(() => actions.onPlay(practicePlayerCount))}
-                    accessibilityLabel={
-                      isDay0
-                        ? "Play. Practice versus AI and learn in one round"
-                        : `Play versus AI with ${practicePlayerCount} players`
-                    }
+                    accessibilityLabel={`Quick Play against ${practicePlayerCount} bot players`}
                     style={[
                       styles.primaryPlayButton,
                       styles.primaryPlayButtonInShell,
@@ -1006,7 +1002,6 @@ export default function PlayerHub({
                       styles.localPlayButtonText,
                     ]}
                   />
-                  <Text style={styles.practiceVsText}>vs.</Text>
                 </View>
                 <View style={styles.practicePickerRow}>
                   <View style={styles.practicePickerViewport}>
@@ -1104,7 +1099,7 @@ export default function PlayerHub({
                           styles.onlinePlayButtonText,
                         ]}
                       >
-                        Online
+                        Play Online
                       </Text>
                     </View>
                   </TouchableOpacity>
@@ -1144,7 +1139,7 @@ export default function PlayerHub({
             </View>
             {isDay0 ? (
               <Text style={styles.playHelper}>
-                Practice versus AI. Learn in one round.
+                Be first to empty your hand. Practice against AI.
               </Text>
             ) : null}
             {pendingLobby && onRejoinLobby && onDismissLobby ? (
@@ -1877,16 +1872,6 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       alignItems: "center",
       justifyContent: "center",
       gap: 4,
-    },
-    practiceVsText: {
-      position: "absolute",
-      left: 0,
-      right: 0,
-      bottom: 12,
-      textAlign: "center",
-      color: colors.mode === "dark" ? colors.textTertiary : colors.textOnAccent,
-      fontSize: 13,
-      fontWeight: "700",
     },
     practicePickerViewport: {
       width: PRACTICE_PICKER_ITEM_WIDTH * 3,

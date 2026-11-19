@@ -13,12 +13,7 @@
     "lib": [
       "esnext",
       "dom"
-    ],
-    "types": [
-      "react",
-      "react-native",
-      "node"
     ]
   },
-  "extends": "expo/tsconfig.base"
+  "extends": "./node_modules/expo/tsconfig.base.json"
 }
