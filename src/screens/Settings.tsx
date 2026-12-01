@@ -294,8 +294,8 @@ export default function Settings({
               <Text style={ui.panelEyebrow}>Add to Home Screen</Text>
               <Text style={styles.tintHint}>
                 {inAppBrowser
-                  ? "You're in Instagram's (or another app's) built-in browser. Tap ⋯ in the top right, choose Open in browser, then play from Safari or Chrome."
-                  : "Add the game to your home screen for full-screen play without the browser toolbar. Use Share or your browser menu, then Add to Home Screen."}
+                  ? "You're in an in-app browser. Tap ⋯ to open in Safari or Chrome, then use their home-screen install option."
+                  : "Install to your home screen for full-screen play without browser controls."}
               </Text>
               <TouchableOpacity
                 style={[styles.saveBtn, styles.saveBtnActive, { marginTop: 12 }]}
@@ -418,7 +418,7 @@ export default function Settings({
                             if (!ok) {
                               Alert.alert(
                                 "Google sync",
-                                "Could not save to the server. Sign in again when prompted, or try once more.",
+                                "Couldn't save to the server. Sign in again or restart the app.",
                               );
                               return;
                             }
@@ -585,7 +585,7 @@ export default function Settings({
               <Text style={[styles.tintHint, styles.settingHint]}>
                 {onlineGuest
                   ? "Controlled by the host in online games."
-                  : "Shuffle and deal animations are experimental. Off by default."}
+                  : "Shuffle and deal animations are experimental."}
               </Text>
             </View>
             {onToggleSoundMute ? (
@@ -849,10 +849,10 @@ export default function Settings({
             <Text style={ui.panelEyebrow}>Support</Text>
             <Text style={styles.tintHint}>
               Ads help cover servers. Forced ads appear every few rounds; you can
-              optionally watch an ad for XP.
+              optionally watch for XP.
               {SHOW_REMOVE_ADS_PURCHASE
-                ? " Remove Ads skips forced ads only."
-                : " Optional Ko-fi contributions are on the home screen."}
+                ? " Remove Ads removes forced ads only."
+                : " Support us on Ko-fi from the home screen."}
             </Text>
             {adsRemoved ? (
               <Text style={styles.accountSyncHint}>

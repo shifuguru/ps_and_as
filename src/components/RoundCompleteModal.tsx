@@ -594,8 +594,8 @@ export default function RoundCompleteModal({
               {canClaimSeat ? (
                 <Text style={styles.spectatorHint}>
                   {botsAutoReady
-                    ? "Bots are ready. Tap below to take the dead hand\u2019s seat."
-                    : "Tap below to take the dead hand\u2019s seat next round."}
+                    ? "Tap to claim the dead hand's seat."
+                    : "Claim the dead hand's seat to rejoin."}
                 </Text>
               ) : null}
 

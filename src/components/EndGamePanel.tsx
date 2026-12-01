@@ -62,7 +62,7 @@ export default function EndGamePanel({
       ]}
     >
       <View style={local.header}>
-        <Text style={[local.title, { color: colors.textPrimary }]}>Round Over - Final Placements</Text>
+        <Text style={[local.title, { color: colors.textPrimary }]}>Round Over: Final Placements</Text>
       </View>
 
       <View style={local.placementsContainer}>

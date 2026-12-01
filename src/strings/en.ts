@@ -27,7 +27,7 @@ export const strings = {
     timezoneHint: "Times are currently shown as NZ Time.",
     recentUpdatesHeading: "Recent Updates",
     weAreWatchingHeading: "Bug Hunt!",
-    weAreWatchingHint: "All the bugs we're tracking, if you find any please let us know on our official Instagram.",
+    weAreWatchingHint: "Found a bug? Let us know on Instagram @psandasofficial.",
     instagramAt: "@psandasofficial",
   },
   alerts: {
@@ -35,11 +35,11 @@ export const strings = {
     removeAdsThanksMessage:
       "Your account has been upgraded. Forced ads will no longer appear on this Google-linked account.",
     removeAdsPendingTitle: "Purchase received.",
-    removeAdsPendingMessage: "Ads still showing? An account sync could still be in progress, please wait a few minutes. If you continue to have issues, please reach out to us on Instagram.",
+    removeAdsPendingMessage: "Syncing your purchase. If ads persist after a few minutes, restart the app or contact us on Instagram.",
   },
   support: {
     playerHubMessage:
-      "P's & A's was made by a micro-team in New Zealand. Ko-fi helps cover our running costs.",
+      "Made by a small team in New Zealand. Support us on Ko-fi to help cover server costs.",
   },
 } as const;
 

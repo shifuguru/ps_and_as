@@ -14,7 +14,7 @@ export type KnownIssue = {
 };
 
 export const UPDATE_LOG_TAGLINE =
-  "What's changed since the last update.";
+  "Updates and improvements";
 
 export { formatUpdateTimestamp } from "../utils/formatLocalDateTime";
 
@@ -39,10 +39,10 @@ export const UPDATE_ENTRIES: UpdateEntry[] = [
   },
   {
     publishedAt: nzst("2026-08-14T22:13"),
-    title: "Get back to your online game if you left",
+    title: "Rejoin previous games",
     items: [
-      "Your previous Online Lobby will now appear in the Player Hub",
-      "Rejoin the table faster without going through lobby selection",
+      "Your previous online table now appears in the Player Hub",
+      "Rejoin instantly without lobby selection",
     ],
   },
   {
@@ -71,9 +71,9 @@ export const UPDATE_ENTRIES: UpdateEntry[] = [
   },
   {
     publishedAt: nzst("2026-08-13T00:30"),
-    title: "Cleaner passes and Joker turns",
+    title: "Joker play flow",
     items: [
-      "After Jokers are played, the turn moves on cleanly without leaving the table hanging waiting for everyone to Pass",
+      "Jokers now clear the trick automatically after a short delay",
     ],
   },
   {
@@ -87,10 +87,10 @@ export const UPDATE_ENTRIES: UpdateEntry[] = [
   },
   {
     publishedAt: nzst("2026-08-06T16:28"),
-    title: "Rules are less AI-fied (WiP)",
+    title: "Rules and daily rewards",
     items: [
-      "The in-game Rules page now reflects the house rules more accurately",
-      "Daily challenges can be tapped to claim, XP is awarded upon collection",
+      "In-game Rules page updated with clearer house rule descriptions",
+      "Tap daily challenges to claim and receive XP",
     ],
   },
   {
@@ -111,39 +111,36 @@ export const UPDATE_ENTRIES: UpdateEntry[] = [
   },
   {
     publishedAt: nzst("2026-07-21T23:59"),
-    title: "July — phones, profiles, and a busier table",
+    title: "July — Player Hub and mobile improvements",
     items: [
-      "The finishing play now stays visible before the last cards and rankings appear",
-      "The Player Hub brings your profile, goals, achievements, and local/online play together",
-      "Achievements now have prestige ranks, career totals, rarity progress, and role counts",
-      "Runs and 10s received clearer in-game guidance, while the table and HUD became easier to read",
-      "Dark mode is the default for new visitors; Instagram browsers now point players to a proper browser session",
-      "Phone play gained clearer install guidance, portrait locking, safer private hands during online trades, and better small-screen spacing",
+      "A new Player Hub consolidates your Profile, Achievements, and Game Mode selection all in one place",
+      "Achievements now show prestige ranks, career totals, and rarity colours",
+      "Runs and 10s have clearer in-game guidance; table display is cleaner",
+      "Dark mode is now default; in-app browsers redirect to full browser",
+      "Mobile and home screen install have improved layout and portrait locking",
     ],
   },
   {
     publishedAt: nzst("2026-06-30T23:59"),
-    title: "June — On Top, online tables, and the rules getting teeth",
+    title: "June — On Top, online tables, and advanced rules",
     items: [
-      "On Top turns work after 10s and after Runs, including the extra beat or Skip that closes the trick",
-      "Runs stay active through valid extensions and step-backs; 10s do not trigger Higher/Lower inside a Run",
-      "10 Lower now requires the same number of cards as the 10 pile",
-      "Quad Bombs, Quad Runs, K–A–2 runs, and Joker restrictions are in the game",
-      "Online play gained public table browsing, room codes, spectator mode, dead-hand handling for two players, rejoin support, and President/Asshole trades",
-      "Open Bot Table and Quick Game received fixes for stuck turns, late passes, Joker clears, and round transitions",
-      "Runs and tricks now award XP through the round scoreboard; profiles, achievements, avatar borders, and player shouts add longer-term progress",
-      "Mobile/PWA play gained home-screen install guidance, responsive hand layouts, card flights, and clearer turn controls",
+      "On Top turns work after 10s and Runs; Runs support extensions and step-backs",
+      "10 Lower now requires matching card count; Quad Bombs and Quad Runs added",
+      "Online: public browsing, room codes, spectator mode, two-player dead hand, rejoin, and role trades",
+      "Bot tables and Quick Game: fixed stuck turns, late passes, and round transitions",
+      "Runs and tricks award XP; profiles, achievements, and player shouts track long-term progress",
+      "Mobile and home screen install: responsive layouts, card animations, clearer turn controls",
     ],
   },
   {
     publishedAt: nzst("2026-05-31T23:59"),
-    title: "May — the first proper table",
+    title: "May — full table launch",
     items: [
-      "The core loop arrived: shed your hand, finish in order, take a role, trade cards, and deal again",
-      "President, Asshole, Vice President, and Vice Asshole roles now carry consequences into the next deal",
-      "Runs, 10 Higher/Lower, On Top, Jokers, four-of-a-kind, Quad Bombs, and Quad Runs establish the game's deeper identity",
-      "Online rooms, room codes, profiles, spectator seating, a two-player dead hand, CPU opponents, and up-to-eight-player tables were added",
-      "Felt themes, light/dark cards, achievements, XP, career stats, and the first Quick Game progression arrived with the table",
+      "Complete core loop: shed, finish, claim role, trade cards, deal next round",
+      "President/Asshole roles persist and affect card trades in the next deal",
+      "Advanced rules: Runs, 10 Higher/Lower, On Top, Jokers, four-of-a-kind, Quad Bombs/Runs",
+      "Online play: rooms, spectators, two-player dead hand, CPU opponents, up to 8 players",
+      "Achievements, XP, career stats, Quick Game progression, and felt themes",
     ],
   },
 ];

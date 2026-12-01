@@ -264,7 +264,7 @@ export default function FindGame({
         (room) => room.roomId === code && room.onDemandBotTable,
       );
       if (!botRoom) {
-        setError("No public games available right now. Host a game or try again later.");
+        setError("No public games. Create one or check back later.");
         return;
       }
       if (botRoom.inGame && onSpectateRoom) {

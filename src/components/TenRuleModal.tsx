@@ -45,8 +45,8 @@ export default function TenRuleModal({
           </Text>
           <Text style={[ui.emptyBody, { marginBottom: 18 }]}>
             {preCommit
-              ? "Choose what the next player must beat your tens with — then your play will land on the table."
-              : "Choose what the next player must beat your tens with — a same-size set that is either higher or lower in rank."}
+              ? "Set the next player's challenge: beat your tens with either higher or lower cards."
+              : "Beat the tens with a same-size set that's higher or lower in rank."}
           </Text>
 
           <View style={styles.choiceRow}>

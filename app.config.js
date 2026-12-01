@@ -31,6 +31,9 @@ module.exports = {
         process.env.EXPO_PUBLIC_APP_VERSION?.trim() ||
         appJson.expo.version ||
         "0.0.0",
+      eas: {
+        projectId: "bd6d252c-7366-47f3-9cd2-c19799e6b3cd",
+      },
     },
     // Game Center entitlements live in app.json — expo-game-center has no Expo config plugin.
     plugins: [...(appJson.expo.plugins ?? [])],

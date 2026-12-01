@@ -134,8 +134,8 @@ export default function OnlinePlayersModal({
               <Text style={ui.emptyTitle}>No players to show</Text>
               <Text style={ui.emptyBody}>
                 {playerCount > 0
-                  ? "Player names will appear here shortly."
-                  : "Connected players will appear here when their names are available."}
+                  ? "Loading player names…"
+                  : "Waiting for players to connect."}
               </Text>
             </View>
           )}
