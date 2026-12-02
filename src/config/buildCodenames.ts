@@ -193,6 +193,7 @@ export const BUILD_CODENAMES: Record<string, string> = {
   "1.2.27": "Off-Suit Outburst",
   "1.2.28": "Run It Back",
   "1.2.29": "Felt Table Fever",
+  "1.2.30": "Your Turn, Apparently",
 };
 
 export function resolveBuildCodename(version: string): string | undefined {
