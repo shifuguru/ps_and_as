@@ -153,9 +153,6 @@ export default function BottomBar({
         style,
         minHeight ? { minHeight } : undefined,
         webShell ? (styles.webShell as object) : null,
-        !webShell && insets.bottom > 0
-          ? { paddingBottom: insets.bottom }
-          : null,
       ]}
       pointerEvents="box-none"
     >

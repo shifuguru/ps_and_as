@@ -139,6 +139,9 @@ export default function BlurPanel({
     <BlurView
       intensity={resolvedIntensity}
       tint={blur.tint}
+      experimentalBlurMethod={
+        Platform.OS === "android" ? "dimezisBlurView" : undefined
+      }
       onLayout={onLayout}
       style={[
         styles.blur,

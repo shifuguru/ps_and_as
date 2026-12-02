@@ -226,6 +226,7 @@ export default function PlayerHub({
   const practicePlayerCountRef = useRef(practicePlayerCount);
   const practicePersistedCountRef = useRef<number | null>(null);
   const practiceMomentumActiveRef = useRef(false);
+  const practiceDragActiveRef = useRef(false);
   const practiceSnappedIndexRef = useRef(
     Math.max(0, PRACTICE_PLAYER_COUNTS.indexOf(practicePlayerCount)),
   );
@@ -353,7 +354,11 @@ export default function PlayerHub({
       selectPracticePlayerCount(count);
     }
     const snappedOffset = countIndex * PRACTICE_PICKER_ITEM_WIDTH;
-    if (animated && (forceScroll || Math.abs(offset - snappedOffset) > 0.5)) {
+    if (
+      animated &&
+      (forceScroll || Math.abs(offset - snappedOffset) > 0.5) &&
+      !practiceDragActiveRef.current
+    ) {
       practicePickerRef.current?.scrollTo({
         x: snappedOffset,
         animated: true,
@@ -1033,7 +1038,12 @@ export default function PlayerHub({
                           event.nativeEvent.contentOffset.x,
                         );
                       }}
+                      onScrollBeginDrag={() => {
+                        practiceDragActiveRef.current = true;
+                        practiceMomentumActiveRef.current = false;
+                      }}
                       onScrollEndDrag={(event) => {
+                        practiceDragActiveRef.current = false;
                         const countIndex = selectPracticeCountAtOffset(
                           event.nativeEvent.contentOffset.x,
                           true,
@@ -1041,8 +1051,9 @@ export default function PlayerHub({
                         const velocityX = Math.abs(
                           event.nativeEvent.velocity?.x ?? 0,
                         );
-                        if (velocityX < 0.05 && !practiceMomentumActiveRef.current) {
+                        if (velocityX < 0.05) {
                           persistPracticeCountAtIndex(countIndex);
+                          practiceMomentumActiveRef.current = false;
                         }
                       }}
                       onMomentumScrollBegin={() => {
@@ -1054,7 +1065,9 @@ export default function PlayerHub({
                           true,
                         );
                         practiceMomentumActiveRef.current = false;
-                        persistPracticeCountAtIndex(countIndex);
+                        if (!practiceDragActiveRef.current) {
+                          persistPracticeCountAtIndex(countIndex);
+                        }
                       }}
                       accessibilityRole="adjustable"
                       accessibilityLabel={`AI player count: ${practicePlayerCount}. Swipe to change.`}
@@ -1330,14 +1343,13 @@ export default function PlayerHub({
           ) : null}
 
           {/* Full statistics */}
-          {hasPlayed ? (
-            <PlayerStatisticsPanel
-              stats={stats}
-              style={[styles.card, styles.utilityCard, styles.statisticsCard]}
-              intensity={44}
-              overflowVisible
-            />
-          ) : null}
+          <PlayerStatisticsPanel
+            stats={stats}
+            style={[styles.card, styles.utilityCard, styles.statisticsCard]}
+            intensity={44}
+            overflowVisible
+          />
+
 
           {/* What's New */}
           <TouchableOpacity
@@ -1542,8 +1554,11 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       width: "100%",
     },
     primaryPlayButtonText: {
-      fontSize: 25,
-      lineHeight: 22,
+      // Web keeps the original sizing; native needs a smaller size and a
+      // line height above the font size so descenders (e.g. "y") aren't clipped.
+      ...(Platform.OS === "web"
+        ? { fontSize: 25, lineHeight: 22 }
+        : { fontSize: 20, lineHeight: 28, includeFontPadding: false }),
       textAlign: "center",
     },
     localPlayButton: {
