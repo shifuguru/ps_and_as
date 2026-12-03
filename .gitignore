@@ -18,6 +18,8 @@ dist/
 web-build/
 web-build-*/
 expo-env.d.ts
+# Generated from the root README.md for web fallback.
+/public/README.md
 
 # Native build output
 /ios

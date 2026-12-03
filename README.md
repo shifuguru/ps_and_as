@@ -1,30 +1,33 @@
 
 # What is P's & A's?
 
-P's & A's is a multiplayer card game where players race to empty their hand. The finishing order determines roles for the next round — the President (first) and Asshole (last) trade cards based on rank.
-
-Prefer the South Island name? Enable **Kings & Assholes** in Settings to use K's & A's and King on this device. It changes labels only, not the rules or other players' settings.
-
-Play locally against AI or online with friends worldwide.
+P's & A's is a multiplayer card game where players race to empty their hand. The finishing order determines roles for the next round where the President (First) and Asshole (Last) trade their worst and best card(s) respectively. Now you can play Online with people from anywhere in the world.
 
 ---
 
 # The Goal
 
-Be the first player to empty your hand.
-Your finishing order sets your rank for the next round:
+The main objective of P's & A's is to become the President.
 
-| Finish | Rank |
+"How do I become the President?"
+The President is the first player to empty their hand in the current round.
+
+"What happens if I'm last?"
+Unfortunately, that means you lost and are now the Asshole!
+
+Each place is awarded its own title:
+
+| Finish | Title |
 |--------|------|
 | First | President |
 | Second | Vice-President |
-| Everyone else | Citizens |
+| Middle-men | Citizens |
 | Second Last | Vice-Asshole |
 | Last | Asshole |
 
-The Asshole trades their best card(s) to the President, who chooses any cards from their hand to give back — ideally their worst, but not required.
+Vice-President and Vice-Asshole ranks apply only in games with 5–8 players. In games with 2–4 players, only President and Asshole ranks apply; other finishers are Citizens.
 
-**Note: For 5 or more players, the President & Asshole trade 2 cards, Vice-President & Vice-Asshole trade 1 card.**
+From Round Two onward, finishing ranks determine card exchanges. See [President & Asshole](#president--asshole) for details.
 
 ---
 
@@ -32,12 +35,13 @@ The Asshole trades their best card(s) to the President, who chooses any cards fr
 
 | Rule | Description |
 |------|------|
+| Opening card | 3♣ (clubs) |
 | Lowest card / rank | Any 3 |
 | Highest card / rank | Joker |
-| Opening card | 3♣ (clubs) |
-| Runs | Three or more consecutive ranks, with the same number of cards at each rank (e.g. 3-4-5 or 7♥-8♥-9♥-10♥) |
-| Higher/Lower | 10 lets the player choose: next play must be higher or lower. Runs ignore this rule. |
-| A trick ends | When all other active players pass. If the last play was a 10 (higher/lower) or during a Run, one extra card can play On Top. |
+| Runs | Three or more consecutive ranks played one rank at a time. Each play uses the trick's current multiplicity i.e. Singles/Doubles/Triples/Quads. |
+| Higher/Lower | Playing 10s sets whether the next play must be higher or lower. Runs ignore the 10 rule. |
+| On-Top | During a Run, or active 10, the remaining player is able to play a card on-top, as long as it conforms to the same multiplicity. |
+| Tricks End | When all but one player remains in the trick, i.e. everyone else has passed. |
 
 ---
 
@@ -45,7 +49,7 @@ The Asshole trades their best card(s) to the President, who chooses any cards fr
 
 The player who has the 3♣ begins the game.
 
-Note: The 3♣ can be played with other 3s, changing how many cards each following play must contain.
+The first play of each trick sets its multiplicity: singles, doubles, triples, or quads. That multiplicity stays the same until the trick ends. The 3♣ can be played with other 3s to set the opening trick's multiplicity.
 
 | Multiplicities | Example |
 |------|-----|
@@ -54,9 +58,9 @@ Note: The 3♣ can be played with other 3s, changing how many cards each followi
 | Triples | 3♣ + 3♦ + 3♥ |
 | Quads | 3♣ + 3♦ + 3♥ + 3♠ |
 
-If you do not have a legal play (or wish to pass), press **Pass**. After you pass, you're locked out of that trick until the pile clears.
+If you do not have a legal play (or wish to pass), press **Pass**. But be warned! After you pass, you are locked out of play until that trick ends.
 
-When every other active player has passed, the trick ends and the last player to play starts the next one.
+When a trick ends, the last remaining player wins that trick and begins the next one.
 
 ---
 
@@ -67,7 +71,7 @@ Cards get stronger in this order:
 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | J | Q | K | A | 2 | Joker |
 |---|---|---|---|---|---|---|----|---|---|---|---|---|-------|
 
-The Joker is always the strongest card.
+The Joker is highest on the card ladder, but special rules can prevent it from beating a play.
 
 ---
 
@@ -75,58 +79,55 @@ The Joker is always the strongest card.
 
 ## 2
 
-It can only be beaten by:
-
-- A Joker
-- Four 2s (if fewer than four are already on the table)
+One to four 2s can be beaten by a Joker unless the play closes the rank. If 2s have already been played in the trick, playing the remaining 2s closes the rank, ends the trick, and cannot be beaten, even by a Joker.
 
 ---
 
 ## Joker
 
-Beats all normal plays. Cannot be played during an active run.
+Beats every play except:
+
+- A play during a Run. A Joker cannot be played during an active Run.
+- A play under the 10-lower rule.
+- A play that closes a rank.
 
 ---
 
 ## Four of a Kind
 
-Four matching cards played together.
+Four matching cards played together are a quad. A quad can be beaten by:
 
-They can only be beaten by:
-
-- A higher four of a kind
+- A higher quad
 - A Joker
 
-If four cards accumulate across multiple plays (e.g., one 3, then three more 3s in the same trick), that play is unbeatable.
+If one to three cards of a rank have been played in a trick, playing the remaining cards of that rank closes it. The closing play ends the trick and cannot be beaten, even by a Joker. This is different from playing a quad together. A closing play can use a different number of cards from the trick's established multiplicity; it ends the trick rather than changing that multiplicity. A closed rank cannot be beaten by a higher set of Quads.
 
 ---
 
 ## The 10 Rule
 
-Playing a 10 lets you choose the direction for the next play:
+Playing 10s allows the player to set the direction for the next play, whether they are played as singles, doubles, triples, or quads:
 
 - Higher than 10
 - Lower than 10
 
-This lasts for one turn. Runs ignore the 10 Rule.
+The rule lasts for one turn and does not apply during a Run. If a play closes the rank of 10s, the 10 rule does not prevent the remaining 10s from being played, and the rank is closed.
 
 ---
 
 # Runs
 
-A run is consecutive ranks with the same number of cards at each rank.
+A Run is three or more consecutive ranks played one rank at a time. Each play must be one rank higher or lower than the current rank, and every play must use the trick's established multiplicity.
 
 Examples:
 
-- 4-5-6
-- 8-9-10-J
-- 10-J-Q-K-A
-- K-A-2 (2 follows Ace on the ladder)
-- Pair runs: 7-7 / 8-8 / 9-9
+- Singles: P1: 4 → P2: 5 → P3: 6
+- Singles: P1: 8 → P2: 9 → P3: 10 → P4: J
+- Singles: P1: 10 → P2: J → P3: Q → P4: K → P4: A
+- Singles: P1: K → P2: A → P3: 2 (2 follows Ace on the ladder)
+- Doubles: P1: 7-7 → P2: 8-8 → P3: 9-9
 
-A valid run must include at least three ranks and be strictly consecutive (no wrapping from 2 back to 3).
-
-To beat a run, play a higher run with the same ranks and card count. While a run is active, the last player can extend it by playing the next consecutive rank.
+A Run must be strictly consecutive; it cannot wrap from 2 back to 3. While a Run is active, each play must be one rank higher or lower than the current rank. When all but one player still in the trick have passed, the remaining player may make one legal On-Top play using the trick's current multiplicity.
 
 ---
 
@@ -134,29 +135,26 @@ To beat a run, play a higher run with the same ranks and card count. While a run
 
 Every round opens with **3♣**. Whoever holds it leads.
 
-In two-player games, a hidden **Dead Hand** is dealt to balance the deck. If it contains 3♣, play opens with **3♠** instead.
+In two-player games, a hidden **Dead Hand** is dealt to balance the deck. If it contains 3♣, play opens with 3♠ instead. If it contains both black 3s, either red 3 can be played to open; in that case it's a race to whoever plays their 3 first. If the Dead Hand contains all four 3s, the next-lowest card opens; whoever plays it first leads. You can also choose to reshuffle if desired.
 
 ---
 
 # President & Asshole
 
-From Round Two onward, ranks matter.
-
 ### President
 
-Receives the Asshole's best card(s).
+Receives the Asshole's strongest card(s).
 
-Then chooses the **same number** of cards from their own hand to give back — any cards they like.
+Then chooses the **same number** of cards from their own hand to give back — these can be any cards they like, even high ones if the President so desires it.
 
 ### Asshole
 
 Must give away their strongest card(s).
-
 Receives whatever the President sends back.
 
-With five or more players, the Vice President and Vice Asshole also exchange one card each. Middle ranks stay neutral.
+With 2–4 players, the President and Asshole exchange one card. With 5–8 players, they exchange two cards, and the Vice-President and Vice-Asshole exchange one card each. Citizens do not trade cards, they are "safe".
 
-**Fresh round:** If the same player is Asshole three rounds in a row, the next round skips the President↔Asshole trade. Dealing and opening continue as usual; trades resume after.
+**Fresh round:** If a player finishes as Asshole after three consecutive rounds, a fresh-round is called and the President↔Asshole trading is skipped for this fourth new round. An interrupted streak resets the count. After a skipped trade, the count resets; dealing and opening continue as usual, and trades resume in the following round.
 
 ---
 
@@ -178,24 +176,26 @@ Create a room, invite friends, and play online. Reconnect if your connection dro
 
 - Tap a card to select it
 - Tap again to deselect
-- Press **Play**
-- Press **Pass**
+- Press **Play** to Play the selected card(s)
+- Press **Pass** to Pass the current trick
 
 ## Desktop
 
 - Click cards to select
 - Click again to deselect
+- Click **Play** to Play the selected card(s)
+- Click **Pass** to Pass the current trick
 - Press **Esc** to close menus
 
 ---
 
 # Beginner Tips
 
-- Don't waste your 2s too early
-- Jokers are often worth saving
-- Passing can be the strongest move
+- Don't waste your high cards too early
+- Jokers are often worth saving close to the end of the round
+- Passing can sometimes be the strongest move
 - Runs clear a lot of cards quickly
-- Think about your next trick — not just this one
+- Think about your next few tricks, not just the current one
 
 ---
 
@@ -203,19 +203,19 @@ Create a room, invite friends, and play online. Reconnect if your connection dro
 
 ### Can I play offline?
 
-Yes. Quick Game works without an internet connection.
+If you have the App version, Quick Game works without an internet connection.
 
 ### Can I play with friends?
 
-Yes. Create an online room and share the room code.
+Yes. Create an Online room and people will see your public lobby, or you can share the room code.
 
 ### Does suit matter?
 
-Normally, no. Suits only decide the opening card.
+Na, not really. Only to decide the opening card.
 
 ### Why can't I beat a Joker?
 
-Nothing normally beats a Joker. (And you cannot play a Joker into an active run.)
+A Joker beats every play except a Run, a play under the 10-lower rule, or a play that closes a rank. You cannot play a Joker during an active Run.
 
 ### Why did I become the Asshole?
 
@@ -229,4 +229,4 @@ Every new round is another chance to become President.
 
 Every President started somewhere.
 
-Try not to finish last.
+Just try not to finish last!
