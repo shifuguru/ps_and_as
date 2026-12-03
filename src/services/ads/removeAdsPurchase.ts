@@ -16,7 +16,7 @@ function billingUrl(path: string): string {
 }
 
 export async function createRemoveAdsCheckoutSession(): Promise<CheckoutResult> {
-  const bearer = getGoogleSessionIdToken();
+  const bearer = await getGoogleSessionIdToken();
   if (!bearer) {
     return { ok: false, error: "google_required" };
   }

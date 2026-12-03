@@ -138,7 +138,7 @@ async function resolveBearer(
   if (!playerId.startsWith("google:")) return null;
   try {
     const { getGoogleSessionIdToken } = await import("./googleAccountSync");
-    return getGoogleSessionIdToken();
+    return await getGoogleSessionIdToken();
   } catch {
     return null;
   }

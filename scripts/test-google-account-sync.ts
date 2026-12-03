@@ -6,15 +6,39 @@ import assert from "assert";
 import Module from "module";
 
 const originalLoad = (Module as unknown as { _load: Function })._load;
+const platform = { OS: "web", select: (x: Record<string, unknown>) => x[platform.OS] };
+let secureSession: string | null = null;
+let nativeClientId = "";
+let nativeSignInCancelled = false;
+let nativePlayServicesAvailable = true;
+let nativeIdToken: string | null = "id-token";
 (Module as unknown as { _load: Function })._load = function (
   request: string,
   parent: unknown,
   isMain: boolean,
 ) {
   if (request === "react-native") {
+    return { Platform: platform };
+  }
+  if (request === "expo-secure-store") {
     return {
-      Platform: { OS: "web", select: (x: Record<string, unknown>) => x.web },
+      getItemAsync: async () => secureSession,
+      setItemAsync: async (_key: string, value: string) => { secureSession = value; },
     };
+  }
+  if (request === "@react-native-google-signin/google-signin") {
+    return {
+      GoogleSignin: {
+        configure: ({ webClientId }: { webClientId: string }) => { nativeClientId = webClientId; },
+        hasPlayServices: async () => nativePlayServicesAvailable,
+        signIn: async () => nativeSignInCancelled
+          ? { type: "cancelled", data: null }
+          : { type: "success", data: { user: { id: "android-sub", name: "Player", email: "player@example.test" }, idToken: nativeIdToken } },
+      },
+    };
+  }
+  if (request === "../config/server") {
+    return { getServerUrl: () => "https://example.test" };
   }
   return originalLoad.apply(this, [request, parent, isMain]);
 };
@@ -27,7 +51,10 @@ async function run() {
     getGoogleAccountSyncStatus,
     getGoogleSignInButtonLabel,
     getGoogleWebClientId,
+    getGoogleSessionIdToken,
+    exchangeGoogleIdTokenForSession,
     parseGoogleSub,
+    requestGoogleAccountLink,
     toGoogleAccountId,
   } = await import("../src/services/googleAccountSync");
 
@@ -57,6 +84,45 @@ async function run() {
   assert.strictEqual(toGoogleAccountId("abc123"), "google:abc123");
   assert.strictEqual(parseGoogleSub("google:abc123"), "abc123");
   assert.strictEqual(parseGoogleSub("install-xyz"), null);
+
+  platform.OS = "android";
+  assert.strictEqual(getGoogleAccountSyncStatus(), "ready");
+  assert.deepStrictEqual(await requestGoogleAccountLink(), {
+    accountId: "google:android-sub",
+    email: "player@example.test",
+    displayName: "Player",
+    idToken: "id-token",
+  });
+  assert.strictEqual(nativeClientId, "123456789-test.apps.googleusercontent.com");
+  nativeSignInCancelled = true;
+  assert.strictEqual(await requestGoogleAccountLink(), null);
+  nativeSignInCancelled = false;
+  nativePlayServicesAvailable = false;
+  await assert.rejects(requestGoogleAccountLink(), /Play services are unavailable/);
+  nativePlayServicesAvailable = true;
+  nativeIdToken = null;
+  await assert.rejects(requestGoogleAccountLink(), /did not return an account or ID token/);
+  secureSession = JSON.stringify({ accountId: "google:android-sub", sessionToken: "stored-session" });
+  assert.strictEqual(await getGoogleSessionIdToken(), "stored-session");
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    accountId: "google:android-sub",
+    sessionToken: "new-session",
+  }), { status: 200 });
+  await assert.rejects(
+    exchangeGoogleIdTokenForSession("id-token", "google:other"),
+    /does not match/,
+  );
+  assert.strictEqual(await getGoogleSessionIdToken(), "stored-session");
+  await exchangeGoogleIdTokenForSession("id-token", "google:android-sub");
+  assert.strictEqual(await getGoogleSessionIdToken(), "new-session");
+  assert.strictEqual(JSON.parse(secureSession!).sessionToken, "new-session");
+  globalThis.fetch = originalFetch;
+  delete process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+  assert.strictEqual(getGoogleAccountSyncStatus(), "coming_soon");
+  platform.OS = "ios";
+  assert.strictEqual(getGoogleAccountSyncStatus(), "unavailable");
 
   const {
     parseGoogleSub: serverParse,

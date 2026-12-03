@@ -46,6 +46,7 @@
   "dependencies": {
     "@expo-google-fonts/pinyon-script": "^0.4.1",
     "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-native-google-signin/google-signin": "^16.1.1",
     "@react-native-masked-view/masked-view": "0.3.2",
     "@react-navigation/bottom-tabs": "^7.4.9",
     "@react-navigation/native": "^7.1.18",
@@ -60,6 +61,7 @@
     "expo-game-center": "^1.0.1",
     "expo-haptics": "~15.0.8",
     "expo-screen-orientation": "~9.0.9",
+    "expo-secure-store": "~15.0.8",
     "expo-status-bar": "~3.0.8",
     "express": "^4.21.2",
     "marked": "^15.0.7",

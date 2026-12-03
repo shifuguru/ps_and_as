@@ -60,6 +60,7 @@
     },
     "plugins": [
       "expo-font",
+      "expo-secure-store",
       [
         "expo-screen-orientation",
         {

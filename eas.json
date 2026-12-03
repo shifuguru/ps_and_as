@@ -18,7 +18,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_SERVER_URL": "https://psandas-production.up.railway.app"
+        "EXPO_PUBLIC_SERVER_URL": "https://psandas-production.up.railway.app",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "980624361118-hcu05etpnv2fd69r8e31e0prddjc2hp8.apps.googleusercontent.com"
       }
     },
     "production": {
@@ -28,7 +29,8 @@
       },
       "env": {
         "EXPO_PUBLIC_SERVER_URL": "https://psandas-production.up.railway.app",
-        "EXPO_PUBLIC_PRIVACY_URL": "https://shifuguru.github.io/ps_and_as/privacy.html"
+        "EXPO_PUBLIC_PRIVACY_URL": "https://shifuguru.github.io/ps_and_as/privacy.html",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "980624361118-hcu05etpnv2fd69r8e31e0prddjc2hp8.apps.googleusercontent.com"
       }
     }
   },

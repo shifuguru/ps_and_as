@@ -356,7 +356,7 @@ export default function Settings({
               {...getDisplayNameInputProps("ps-and-as-display-name-settings")}
             />
             <Text style={styles.autoSaveHint}>Changes save automatically.</Text>
-            {Platform.OS === "web" && isGoogleAccountSyncOffered() ? (
+            {isGoogleAccountSyncOffered() ? (
               <View style={styles.googleSyncBlock}>
                 {googleLinked ? (
                   <>

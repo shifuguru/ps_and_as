@@ -2,7 +2,7 @@
 
 Operator runbook for the first Play Console upload and each production Android cut after that.
 
-**MVP scope for this pass:** free Android multiplayer client (no AdMob, no Play Billing, no Play Games). Web keeps AdSense + Stripe Remove Ads.
+**MVP scope for this pass:** free Android multiplayer client with optional Google account sync when configured (no AdMob, no Play Billing, no Play Games). Web keeps AdSense + Stripe Remove Ads.
 
 **Application ID:** `com.shifuguru.psandas`  
 **Privacy policy URL:** https://shifuguru.github.io/ps_and_as/privacy.html  
@@ -51,6 +51,7 @@ Bump rules:
 - [ ] `eas build --platform android --profile production`
 - [ ] Upload AAB to **Internal testing** (or `eas submit --platform android --profile production`)
 - [ ] Smoke test on a real device: cold start, Quick Game, online private room, reconnect
+- [ ] Configure Android Google account sync and test sign-in, cross-device restore, and restart persistence as described in [GAMECENTER_SETUP.md](../../GAMECENTER_SETUP.md)
 - [ ] Promote to closed / open testing when internal looks good
 - [ ] Production rollout when ready
 

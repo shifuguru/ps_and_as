@@ -34,7 +34,7 @@ No payment card data is processed in our code. Web Remove Ads uses Stripe Checko
 | Theme / felt / sound prefs | AsyncStorage | UX preferences | Until changed / clear |
 | Local `adsRemoved` cache | AsyncStorage | Instant ads UI after purchase | Until clear; re-synced from cloud |
 | Ads consent (web) | AsyncStorage / local flags | Whether AdSense may load | Until changed / clear |
-| Google session token | AsyncStorage (web) | Cloud stats sync without re-prompt | ~30 days or sign-out / clear |
+| Google session token | Browser local storage (web); Android secure storage | Cloud stats sync without re-prompt | ~30 days or clearing app data |
 | Lobby / reconnect session | AsyncStorage (room id, name, optional reconnect secret; short TTL) | Resume a table after refresh / brief disconnect | Until TTL expiry / clear |
 
 ## Game server (Railway)
@@ -55,7 +55,7 @@ No payment card data is processed in our code. Web Remove Ads uses Stripe Checko
 | Vendor | Data shared | Why | Platforms |
 |--------|-------------|-----|-----------|
 | Apple Game Center | Player ID, display name (via Apple APIs on device) | iOS identity; name may be shown to other players | iOS |
-| Google Sign-In | `sub`, optional email / name via ID token verify | Optional web account link for cloud stats | Web (Android native pending) |
+| Google Sign-In | `sub`, optional email / name via ID token verify | Optional account link for cloud stats | Web and configured Android builds |
 | Google AdSense H5 | Advertising identifiers / cookies per Google policies | Interstitial + rewarded ads after consent | Web only |
 | Stripe | Checkout session + player id metadata; payment details handled by Stripe Checkout | One-time Remove Ads purchase | Web only |
 | GitHub Pages | Static app assets + privacy page | Host the web/PWA client | Web |
@@ -83,13 +83,13 @@ Declare only what the **Android app binary** actually does in the shipping build
 | Data type | Collected? | Shared? | Notes for this release |
 |-----------|------------|---------|------------------------|
 | App activity / gameplay | Yes (online rooms) | Yes (to tablemates as game events) | Required for multiplayer |
-| Device or other IDs | Yes (install / Android ID fallback) | No (not sold) | Local identity; may sync as player key if cloud sync added later |
+| Device or other IDs | Yes (install / Android ID fallback and optional Google account ID) | No (not sold) | Local identity and optional cloud sync |
 | Name | Yes (display name) | Yes (tablemates) | Player-chosen |
-| Email | No (Android build) | No | Web Google link may receive email; not in first Android build |
+| Email | Yes, if Google is linked | No (not sold) | Optional Google account linking |
 | Purchase history | No (Android build) | No | Stripe is web-only; no Play Billing yet |
 | Advertising ID | No (Android build) | No | No AdMob/AdSense in Android build |
 
-Update this table when shipping Play Games, AdMob, or Play Billing.
+Review the Play Console declaration when enabling Google sign-in or shipping Play Games, AdMob, or Play Billing.
 
 ## Public vs secret configuration
 

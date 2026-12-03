@@ -1,7 +1,8 @@
 /**
- * Google Sign-in / account sync (web).
+ * Google Sign-in / account sync (web and Android).
  *
- * Uses Google Identity Services (GIS) for an ID token, links `google:{sub}`
+ * Uses Google Identity Services on web and native Google Sign-In on Android
+ * for an ID token, links `google:{sub}`
  * as the durable profile id (same slot as Game Center `linkedAccountId`),
  * then re-runs cloud stats restore under that id.
  *
@@ -78,7 +79,7 @@ export function parseGoogleSub(accountId: string): string | null {
 }
 
 export function getGoogleAccountSyncStatus(): GoogleAccountSyncStatus {
-  if (Platform.OS !== "web") return "unavailable";
+  if (Platform.OS !== "web" && Platform.OS !== "android") return "unavailable";
   return getGoogleWebClientId() ? "ready" : "coming_soon";
 }
 
@@ -106,6 +107,7 @@ export function googleAccountSyncBlurb(
 const TOKEN_STORAGE_KEY = "ps_and_as_google_id_token";
 const SESSION_STORAGE_KEY = "ps_and_as_google_session_token";
 const ACCOUNT_STORAGE_KEY = "ps_and_as_google_account_id";
+const NATIVE_SESSION_KEY = "ps_and_as_google_session";
 
 let sessionIdToken: string | null = null;
 let sessionAuthToken: string | null = null;
@@ -124,21 +126,27 @@ function persistGoogleSession(accountId: string, opts: {
   idToken?: string | null;
   sessionToken?: string | null;
 }): void {
+  if (sessionAccountId && sessionAccountId !== accountId) {
+    sessionAuthToken = null;
+    sessionIdToken = null;
+  }
   sessionAccountId = accountId;
   if (opts.idToken) sessionIdToken = opts.idToken;
   if (opts.sessionToken) sessionAuthToken = opts.sessionToken;
-  const store = webLocalStorage();
+  const store = Platform.OS === "web" ? webLocalStorage() : null;
   if (!store) return;
   try {
     store.setItem(ACCOUNT_STORAGE_KEY, accountId);
     if (opts.idToken) store.setItem(TOKEN_STORAGE_KEY, opts.idToken);
     if (opts.sessionToken) store.setItem(SESSION_STORAGE_KEY, opts.sessionToken);
+    else if (!sessionAuthToken) store.removeItem(SESSION_STORAGE_KEY);
   } catch {
     // ignore quota / private mode
   }
 }
 
 function hydrateGoogleSessionFromStorage(): void {
+  if (Platform.OS !== "web") return;
   const store = webLocalStorage();
   if (!store) return;
   try {
@@ -157,8 +165,22 @@ function hydrateGoogleSessionFromStorage(): void {
 }
 
 /** Bearer used for google: cloud writes — prefers long-lived server session. */
-export function getGoogleSessionIdToken(): string | null {
+export async function getGoogleSessionIdToken(): Promise<string | null> {
   hydrateGoogleSessionFromStorage();
+  if (Platform.OS === "android" && !sessionAuthToken && !sessionIdToken) {
+    const SecureStore = require("expo-secure-store") as typeof import("expo-secure-store");
+    const stored = await SecureStore.getItemAsync(NATIVE_SESSION_KEY);
+    if (sessionAuthToken || sessionIdToken) return sessionAuthToken || sessionIdToken;
+    if (stored) {
+      const session = JSON.parse(stored) as { accountId?: unknown; sessionToken?: unknown };
+      if (typeof session.accountId !== "string" || !parseGoogleSub(session.accountId) ||
+          typeof session.sessionToken !== "string" || !session.sessionToken) {
+        throw new Error("Stored Google session is invalid. Sign in again.");
+      }
+      sessionAccountId = session.accountId;
+      sessionAuthToken = session.sessionToken;
+    }
+  }
   return sessionAuthToken || sessionIdToken;
 }
 
@@ -175,7 +197,9 @@ function authUrl(): string {
 /** Exchange a Google ID token for a durable server session token. */
 export async function exchangeGoogleIdTokenForSession(
   idToken: string,
+  expectedAccountId?: string,
 ): Promise<{ accountId: string; sessionToken: string } | null> {
+  let data: { accountId?: string; sessionToken?: string };
   try {
     const res = await fetch(authUrl(), {
       method: "POST",
@@ -186,21 +210,29 @@ export async function exchangeGoogleIdTokenForSession(
       body: JSON.stringify({ idToken }),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as {
-      accountId?: string;
-      sessionToken?: string;
-    };
+    data = (await res.json()) as typeof data;
     if (!data.accountId?.startsWith("google:") || !data.sessionToken) {
       return null;
     }
-    persistGoogleSession(data.accountId, {
-      idToken,
-      sessionToken: data.sessionToken,
-    });
-    return { accountId: data.accountId, sessionToken: data.sessionToken };
   } catch {
     return null;
   }
+  if (!data.accountId || !data.sessionToken) return null;
+  if (expectedAccountId && data.accountId !== expectedAccountId) {
+    throw new Error("Google account does not match the verified server session.");
+  }
+  if (Platform.OS === "android") {
+    const SecureStore = require("expo-secure-store") as typeof import("expo-secure-store");
+    await SecureStore.setItemAsync(
+      NATIVE_SESSION_KEY,
+      JSON.stringify({ accountId: data.accountId, sessionToken: data.sessionToken }),
+    );
+  }
+  persistGoogleSession(data.accountId, {
+    idToken,
+    sessionToken: data.sessionToken,
+  });
+  return { accountId: data.accountId, sessionToken: data.sessionToken };
 }
 
 function decodeJwtPayload(jwt: string): Record<string, unknown> {
@@ -293,6 +325,25 @@ export async function requestGoogleAccountLink(): Promise<GoogleAccountLink | nu
   }
   const clientId = getGoogleWebClientId();
   if (!clientId) return null;
+
+  if (Platform.OS === "android") {
+    const { GoogleSignin } = require("@react-native-google-signin/google-signin") as typeof import("@react-native-google-signin/google-signin");
+    GoogleSignin.configure({ webClientId: clientId });
+    const available = await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    if (!available) throw new Error("Google Play services are unavailable.");
+    const result = await GoogleSignin.signIn();
+    if (result.type === "cancelled") return null;
+    const { user, idToken } = result.data;
+    if (!idToken || !user.id) {
+      throw new Error("Google Sign-in did not return an account or ID token. Check the Android OAuth configuration.");
+    }
+    return {
+      accountId: toGoogleAccountId(user.id),
+      email: user.email,
+      displayName: user.name?.slice(0, 20),
+      idToken,
+    };
+  }
 
   await loadGisScript();
   const win = globalThis as unknown as GoogleGisWindow;
@@ -462,15 +513,17 @@ export async function linkGoogleAccountAndSync(options?: {
     throw new Error("Google Sign-in cancelled");
   }
 
+  // Durable server session so later PUTs work after restart (ID tokens expire ~1h).
+  const exchanged = await exchangeGoogleIdTokenForSession(link.idToken, link.accountId);
+  if (!exchanged && Platform.OS === "android") {
+    throw new Error("Google sync could not connect to the server. Please try again.");
+  }
+  const authBearer = exchanged?.sessionToken || link.idToken;
+
   const { cacheLinkedGameCenterId, cachePlayerId, getCachedPlayerName } =
     await import("./gameCenter");
   await cacheLinkedGameCenterId(link.accountId);
   await cachePlayerId(link.accountId);
-  persistGoogleSession(link.accountId, { idToken: link.idToken });
-
-  // Durable server session so later PUTs work after PWA restart (ID tokens expire ~1h).
-  const exchanged = await exchangeGoogleIdTokenForSession(link.idToken);
-  const authBearer = exchanged?.sessionToken || link.idToken;
 
   const {
     fetchCloudPlayerRecord,
@@ -559,18 +612,13 @@ export async function pushLinkedCloudSnapshot(options?: {
     if (!playerId?.startsWith("google:")) return true;
 
     hydrateGoogleSessionFromStorage();
-    let bearer = getGoogleSessionIdToken();
+    let bearer = await getGoogleSessionIdToken();
 
     if (!bearer && options?.interactive !== false) {
       const link = await requestGoogleAccountLink();
       if (!link) return false;
-      if (link.accountId !== playerId) {
-        // Different Google account — still allow, but keep linked id as source of truth
-        console.warn(
-          "[googleAccountSync] signed-in account differs from linked profile id",
-        );
-      }
-      const exchanged = await exchangeGoogleIdTokenForSession(link.idToken);
+      if (link.accountId !== playerId) throw new Error("Signed in with a different Google account.");
+      const exchanged = await exchangeGoogleIdTokenForSession(link.idToken, playerId);
       bearer = exchanged?.sessionToken || link.idToken;
     }
 
@@ -597,7 +645,8 @@ export async function pushLinkedCloudSnapshot(options?: {
     ) {
       const link = await requestGoogleAccountLink();
       if (!link) return false;
-      const exchanged = await exchangeGoogleIdTokenForSession(link.idToken);
+      if (link.accountId !== playerId) throw new Error("Signed in with a different Google account.");
+      const exchanged = await exchangeGoogleIdTokenForSession(link.idToken, playerId);
       bearer = exchanged?.sessionToken || link.idToken;
       result = await pushCloudPlayerRecord(playerId, { stats, profile }, bearer);
     }

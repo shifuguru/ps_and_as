@@ -2,7 +2,7 @@
 
 ## Overview
 
-**Shipping today:** iOS uses `expo-game-center`. Android falls back to a device / Android ID (`hw-…`) until Play Games is wired. Web optional identity uses Google Sign-In (`googleAccountSync.ts`).
+**Identity:** iOS uses `expo-game-center`. Android falls back to a device / Android ID (`hw-…`) unless the player links a Google account. Web and Android can use Google Sign-In (`googleAccountSync.ts`) for the same cloud profile.
 
 > Historical notes below still mention `react-native-cross-platform-game-services` / Play Games console steps. Treat those as **future Android work**, not current dependencies — that package is **not** in `package.json`. See [docs/play-store/RELEASE_CHECKLIST.md](./docs/play-store/RELEASE_CHECKLIST.md) for the Play Store MVP (device identity first).
 
@@ -10,8 +10,19 @@
 
 ### Library Used
 - **Package (iOS):** `expo-game-center`
-- **Android:** device / Android ID fallback in `src/services/gameCenter.ts` (Play Games pending)
+- **Android:** optional Google Sign-In for cloud sync; device / Android ID fallback in `src/services/gameCenter.ts` (Play Games pending)
 - **Web:** Google Identity Services via `src/services/googleAccountSync.ts`
+
+### Android Google account sync setup
+
+Google account sync is separate from Play Games. Before building the APK:
+
+1. In the Google Cloud project used for web sign-in, configure the OAuth consent screen and add any required test users. Create an Android OAuth client for `com.shifuguru.psandas` with the SHA-1 fingerprint of the key signing the APK. For Play-distributed builds, also register the Play App Signing certificate's SHA-1. Preview and production signing keys may differ.
+2. The EAS preview and production profiles set `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` to the current **web** OAuth client ID. This is a public client ID, not a client secret. If it changes, update both profiles; it must match an audience accepted by the server (`GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_IDS`), so Android and web link the same Google account.
+3. Ensure the server is configured to verify Google ID tokens and issue sessions (`GOOGLE_CLIENT_ID` and a private `GOOGLE_SESSION_SECRET`). Rebuild the app after configuring the EAS variable; the existing APK cannot acquire native sign-in through a web deployment.
+4. On a device with Google Play services, open Settings and choose Continue with Google. Sync an existing web profile first, then link the same Google account on Android and verify the profile and stats after restarting the app. A build without the web client ID shows “Google sync coming soon”.
+
+Native session tokens are stored in Android secure storage. Review the Play Data safety declaration and publish the updated privacy policy before releasing this feature.
 
 ### How It Works
 1. **Initial Load**: When CreateGame or FindGame screens mount, they call `getOrCreatePlayerId()`
