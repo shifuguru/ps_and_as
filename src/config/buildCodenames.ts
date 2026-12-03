@@ -195,6 +195,7 @@ export const BUILD_CODENAMES: Record<string, string> = {
   "1.2.29": "Felt Table Fever",
   "1.2.30": "Your Turn, Apparently",
   "1.2.31": "Ten High Drama",
+  "1.2.32": "Wild Draw Four Energy",
 };
 
 export function resolveBuildCodename(version: string): string | undefined {
